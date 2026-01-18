@@ -1,0 +1,179 @@
+#include <iostream>
+using namespace std;
+
+struct task{
+    string name;
+    int status;        
+    task *link;
+};
+
+class list{
+    private:
+        task *start, *temp, *cur;
+    public:
+        list(){
+            start = NULL;
+        }
+
+        void insert(){
+            temp = new task;
+            cout<<"Enter Task: ";
+            cin >> temp->name;
+            temp->status = 0;
+            temp->link = NULL;
+
+            if(start == NULL){
+                start = temp;
+            }
+            else{
+                cur = start;
+                while(cur->link != NULL){
+                    cur = cur->link;
+                }
+                cur->link = temp;
+            }
+            cout<<"Task Added Successfully!\n";
+        }
+
+        void display(){
+            cur = start;
+            int i = 1;
+            while(cur != NULL){
+                cout<<i<<". "<<cur->name<<" [";
+                if(cur->status == 1) cout<<"Completed";
+                else cout<<"Pending";
+                cout<<"]\n";
+                cur = cur->link;
+                i++;
+            }
+        }
+
+        void update(){
+            int pos;
+            cout<<"Enter task number to update: ";
+            cin>>pos;
+
+            cur = start;
+            int i = 1;
+            while(i < pos && cur != NULL){
+                cur = cur->link;
+                i++;
+            }
+
+            if(cur == NULL){
+                cout<<"Invalid Task!\n";
+            }
+            else{
+                cout<<"Enter new task: ";
+                cin >> cur->name;
+                cout<<"Updated Successfully!\n";
+            }
+        }
+
+        void complete(){
+            int pos;
+            cout<<"Enter task number to mark completed: ";
+            cin>>pos;
+
+            cur = start;
+            int i = 1;
+            while(i < pos && cur != NULL){
+                cur = cur->link;
+                i++;
+            }
+
+            if(cur == NULL){
+                cout<<"Invalid Task!\n";
+            }
+            else{
+                cur->status = 1;
+                cout<<"Task Completed!\n";
+            }
+        }
+
+        void dlt(){
+            int pos;
+            cout<<"Enter task number to delete: ";
+            cin>>pos;
+
+            if(start == NULL){
+                cout<<"List is empty\n";
+                return;
+            }
+
+            if(pos == 1){
+                cur = start;
+                start = start->link;
+                delete cur;
+                cout<<"Deleted Successfully!\n";
+                return;
+            }
+
+            cur = start;
+            temp = start;
+            int i = 1;
+
+            while(i < pos && cur != NULL){
+                temp = cur;
+                cur = cur->link;
+                i++;
+            }
+
+            if(cur == NULL){
+                cout<<"Invalid Task!\n";
+            }
+            else{
+                temp->link = cur->link;
+                delete cur;
+                cout<<"Deleted Successfully!\n";
+            }
+        }
+
+        void search(){
+            string key;
+            cout<<"Enter task to search: ";
+            cin >> key;
+
+            cur = start;
+            int i = 1;
+            while(cur != NULL){
+                if(cur->name == key){
+                    cout<<"Task found at position "<<i<<endl;
+                    return;
+                }
+                cur = cur->link;
+                i++;
+            }
+            cout<<"Task not found!\n";
+        }
+};
+
+int main(){
+    list L;
+    int choice;
+
+    do{
+        cout<<"\n TO DO LIST MENU \n";
+        cout<<"1. Add Task\n";
+        cout<<"2. Display Tasks\n";
+        cout<<"3. Update Task\n";
+        cout<<"4. Mark Completed\n";
+        cout<<"5. Delete Task\n";
+        cout<<"6. Search Task\n";
+        cout<<"7. Exit\n";
+        cout<<"Enter choice: ";
+        cin>>choice;
+
+        switch(choice){
+            case 1: L.insert(); break;
+            case 2: L.display(); break;
+            case 3: L.update(); break;
+            case 4: L.complete(); break;
+            case 5: L.dlt(); break;
+            case 6: L.search(); break;
+            case 7: cout<<"Exiting...\n"; break;
+            default: cout<<"Invalid Choice!\n";
+        }
+    }while(choice != 7);
+    return 0;
+}
